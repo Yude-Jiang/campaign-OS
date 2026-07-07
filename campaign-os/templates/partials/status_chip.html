@@ -1,0 +1,13 @@
+{% set chip = status_meta(status_family, status_value) %}
+{% set chip_size = status_size | default("md") %}
+{% set show_icon = status_icon | default(true) %}
+<span
+  class="status-chip status-chip--{{ chip.tone }} status-chip--{{ chip_size }} {% if not chip.known %}status-chip--unknown{% endif %}"
+  data-status-family="{{ chip.family }}"
+  data-status-value="{{ chip.value }}"
+>
+  {% if show_icon %}
+    <span class="status-chip__marker" data-status-icon="{{ chip.icon }}" aria-hidden="true"></span>
+  {% endif %}
+  <span class="status-chip__label">{{ chip.label }}</span>
+</span>

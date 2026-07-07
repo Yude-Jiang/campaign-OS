@@ -1,0 +1,13 @@
+{% set alert_tone = alert.tone | default("info") %}
+<div class="alert-banner alert-banner--{{ alert_tone }}" role="status">
+  <div class="alert-banner__icon" aria-hidden="true">{{ alert.icon | default("i") }}</div>
+  <div class="alert-banner__content">
+    <div class="alert-banner__title">{{ alert.title }}</div>
+    {% if alert.message %}
+      <div class="alert-banner__message">{{ alert.message }}</div>
+    {% endif %}
+  </div>
+  {% if alert.action_label and alert.action_href %}
+    <a class="alert-banner__action" href="{{ alert.action_href }}">{{ alert.action_label }}</a>
+  {% endif %}
+</div>

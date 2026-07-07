@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Artifacts - Campaign OS{% endblock %}
+{% block page_title %}Artifacts{% endblock %}
+
+{% block content %}
+  {% include "partials/filters_bar.html" %}
+
+  <section class="panel">
+    {% set section_header = {
+      "title": "Artifacts",
+      "description": "Reusable list shell for artifact rows."
+    } %}
+    {% include "partials/section_header.html" %}
+    {% include "partials/table_empty_state.html" %}
+    {% include "partials/pagination.html" %}
+  </section>
+{% endblock %}

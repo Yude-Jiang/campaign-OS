@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Pipeline - Campaign OS{% endblock %}
+{% block page_title %}Pipeline{% endblock %}
+
+{% block content %}
+  {% set alert = pipeline_alert %}
+  {% include "partials/alert_banner.html" %}
+
+  <section class="panel">
+    <h2 class="panel__title">Stage pipeline</h2>
+    <div class="stage-strip" aria-label="Campaign stages">
+      {% for item in stage_statuses %}
+        <div class="stage-card">
+          <span class="stage-card__label">{{ item.stage }}</span>
+          {% set status_family = item.family %}
+          {% set status_value = item.value %}
+          {% set status_size = "sm" %}
+          {% include "partials/status_chip.html" %}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

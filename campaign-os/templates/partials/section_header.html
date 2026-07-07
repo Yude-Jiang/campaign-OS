@@ -1,0 +1,13 @@
+<div class="section-header">
+  <div>
+    <h2 class="section-header__title">{{ section_header.title }}</h2>
+    {% if section_header.description %}
+      <p class="section-header__description">{{ section_header.description }}</p>
+    {% endif %}
+  </div>
+  {% if section_header.action_label and section_header.action_href %}
+    <a class="button button--secondary" href="{{ section_header.action_href }}">
+      {{ section_header.action_label }}
+    </a>
+  {% endif %}
+</div>

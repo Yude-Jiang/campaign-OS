@@ -1,0 +1,24 @@
+<header class="topbar">
+  <div class="topbar__brand">
+    <a class="product-name" href="/">Campaign OS</a>
+  </div>
+  <div class="topbar__context">
+    <div class="context-pill">
+      <span class="context-label">Campaign</span>
+      <span class="context-value">{{ campaign_name }}</span>
+    </div>
+    <button class="button button--secondary" type="button" data-placeholder="campaign-switcher">
+      Switch campaign
+    </button>
+    <div class="context-pill">
+      <span class="context-label">Stage</span>
+      <span class="context-value">{{ current_stage }}</span>
+    </div>
+  </div>
+  <div class="topbar__user">
+    <button class="user-menu" type="button" aria-label="Open user menu">
+      <span class="user-menu__avatar">U</span>
+      <span>User</span>
+    </button>
+  </div>
+</header>

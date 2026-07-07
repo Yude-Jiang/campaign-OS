@@ -1,0 +1,14 @@
+<section class="state-card state-card--empty" aria-label="Empty state">
+  <div class="state-card__icon" aria-hidden="true">{{ empty_state.icon | default("empty") }}</div>
+  <div class="state-card__content">
+    <h2 class="state-card__title">{{ empty_state.title }}</h2>
+    {% if empty_state.message %}
+      <p class="state-card__message">{{ empty_state.message }}</p>
+    {% endif %}
+    {% if empty_state.action_label and empty_state.action_href %}
+      <a class="button button--primary" href="{{ empty_state.action_href }}">
+        {{ empty_state.action_label }}
+      </a>
+    {% endif %}
+  </div>
+</section>
