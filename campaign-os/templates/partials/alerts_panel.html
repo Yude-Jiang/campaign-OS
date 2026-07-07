@@ -1,0 +1,11 @@
+<section class="alerts-panel" aria-label="Global alerts" data-alerts-region>
+  {% if global_alerts %}
+    <div class="alerts-panel__list">
+      {% for alert in global_alerts %}
+        {% include "partials/alert_banner.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alerts-panel__empty">No active alerts.</div>
+  {% endif %}
+</section>

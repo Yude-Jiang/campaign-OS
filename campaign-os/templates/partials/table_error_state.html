@@ -1,0 +1,21 @@
+<section class="state-card state-card--error" aria-label="Error state">
+  <div class="state-card__icon" aria-hidden="true">{{ error_state.icon | default("!") }}</div>
+  <div class="state-card__content">
+    <h2 class="state-card__title">{{ error_state.title }}</h2>
+    {% if error_state.message %}
+      <p class="state-card__message">{{ error_state.message }}</p>
+    {% endif %}
+    <div class="state-card__actions">
+      {% if error_state.retry_label %}
+        <button class="button button--primary" type="button" data-retry-placeholder>
+          {{ error_state.retry_label }}
+        </button>
+      {% endif %}
+      {% if error_state.back_label and error_state.back_href %}
+        <a class="button button--secondary" href="{{ error_state.back_href }}">
+          {{ error_state.back_label }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>

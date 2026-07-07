@@ -1,0 +1,14 @@
+<section class="page-header">
+  {% include "partials/breadcrumb.html" %}
+  <div class="page-header__row">
+    <div>
+      <h1 class="page-title">{{ page_title_text | trim }}</h1>
+      {% block page_description %}{% endblock %}
+    </div>
+    {% if page_actions_html | trim %}
+      <div class="page-actions">
+        {{ page_actions_html | safe }}
+      </div>
+    {% endif %}
+  </div>
+</section>

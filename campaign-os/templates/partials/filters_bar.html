@@ -1,0 +1,41 @@
+<section class="filters-bar" aria-label="Filters">
+  <div class="filters-bar__summary">
+    <h2 class="filters-bar__title">{{ filters_bar.title }}</h2>
+    {% if filters_bar.description %}
+      <p class="filters-bar__description">{{ filters_bar.description }}</p>
+    {% endif %}
+  </div>
+  <form class="filters-bar__form" method="get" action="{{ filters_bar.action | default(request.url.path) }}">
+    <label class="filters-bar__search">
+      <span class="sr-only">Search</span>
+      <input
+        type="search"
+        name="{{ filters_bar.search_name | default('q') }}"
+        placeholder="{{ filters_bar.search_placeholder | default('Search') }}"
+        value="{{ filters_bar.search_value | default('') }}"
+      >
+    </label>
+    <div class="filters-bar__controls">
+      {% for filter in filters_bar.filters | default([]) %}
+        <label class="filter-control">
+          <span>{{ filter.label }}</span>
+          <select name="{{ filter.name }}">
+            {% for option in filter.options %}
+              <option value="{{ option.value }}" {% if option.selected %}selected{% endif %}>
+                {{ option.label }}
+              </option>
+            {% endfor %}
+          </select>
+        </label>
+      {% endfor %}
+    </div>
+    <div class="filters-bar__actions">
+      {% for action in filters_bar.actions | default([]) %}
+        <a class="button {{ action.class | default('button--secondary') }}" href="{{ action.href }}">
+          {{ action.label }}
+        </a>
+      {% endfor %}
+      <button class="button button--secondary" type="submit">Apply</button>
+    </div>
+  </form>
+</section>

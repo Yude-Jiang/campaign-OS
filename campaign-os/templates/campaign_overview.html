@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Campaign Overview - Campaign OS{% endblock %}
+{% block page_title %}Campaign Overview{% endblock %}
+{% block page_actions %}
+  <a class="button button--secondary" href="/campaigns/{{ campaign_id }}/pipeline">View pipeline</a>
+{% endblock %}
+
+{% block content %}
+  <section class="panel section-block">
+    {% set section_header = {
+      "title": "Overview alerts",
+      "description": "This page uses the shared alerts panel in the global layout."
+    } %}
+    {% include "partials/section_header.html" %}
+    <p class="panel__body">
+      Alerts above are rendered from page context and reuse the same alert banner component.
+    </p>
+  </section>
+
+  <section class="grid grid--two">
+    <article class="panel">
+      <h2 class="panel__title">Overview</h2>
+      <p class="panel__body">Campaign overview placeholder for future summary modules.</p>
+      <div class="status-list">
+        {% for item in overview_statuses %}
+          <div class="status-list__item">
+            <span class="status-list__label">{{ item.label }}</span>
+            {% set status_family = item.family %}
+            {% set status_value = item.value %}
+            {% include "partials/status_chip.html" %}
+          </div>
+        {% endfor %}
+      </div>
+    </article>
+    <article class="panel">
+      <h2 class="panel__title">Current Stage</h2>
+      <p class="panel__body">Stage context placeholder.</p>
+      <div class="status-row">
+        {% set status_family = "stage" %}
+        {% set status_value = "in_progress" %}
+        {% include "partials/status_chip.html" %}
+      </div>
+    </article>
+  </section>
+{% endblock %}

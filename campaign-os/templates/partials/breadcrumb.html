@@ -1,0 +1,11 @@
+{% if breadcrumbs %}
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    {% for crumb in breadcrumbs %}
+      {% if crumb.href %}
+        <a class="breadcrumb__item" href="{{ crumb.href }}">{{ crumb.label }}</a>
+      {% else %}
+        <span class="breadcrumb__item is-current" aria-current="page">{{ crumb.label }}</span>
+      {% endif %}
+    {% endfor %}
+  </nav>
+{% endif %}

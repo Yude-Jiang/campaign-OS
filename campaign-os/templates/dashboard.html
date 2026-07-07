@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Campaign OS{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_actions %}
+  <a class="button button--primary" href="/campaigns/new">New campaign</a>
+{% endblock %}
+
+{% block content %}
+  {% include "partials/filters_bar.html" %}
+
+  <section class="grid grid--three">
+    <article class="panel">
+      <h2 class="panel__title">Campaigns</h2>
+      <p class="panel__body">Campaign workspace summary placeholder.</p>
+      <div class="status-row">
+        {% set status_family = dashboard_statuses[0].family %}
+        {% set status_value = dashboard_statuses[0].value %}
+        {% set status_size = "sm" %}
+        {% include "partials/status_chip.html" %}
+      </div>
+    </article>
+    <article class="panel">
+      <h2 class="panel__title">Open Gates</h2>
+      <p class="panel__body">Gate status placeholder.</p>
+      <div class="status-row">
+        {% set status_family = dashboard_statuses[1].family %}
+        {% set status_value = dashboard_statuses[1].value %}
+        {% set status_size = "sm" %}
+        {% include "partials/status_chip.html" %}
+      </div>
+    </article>
+    <article class="panel">
+      <h2 class="panel__title">Evidence</h2>
+      <p class="panel__body">Evidence registry placeholder.</p>
+      <div class="status-row">
+        {% set status_family = dashboard_statuses[2].family %}
+        {% set status_value = dashboard_statuses[2].value %}
+        {% set status_size = "sm" %}
+        {% include "partials/status_chip.html" %}
+      </div>
+    </article>
+  </section>
+
+  <section class="panel section-block">
+    {% set section_header = {
+      "title": "Campaign list shell",
+      "description": "Table states are component-driven placeholders for FE-10 data binding."
+    } %}
+    {% include "partials/section_header.html" %}
+    {% if dashboard_show_error %}
+      {% include "partials/table_error_state.html" %}
+    {% else %}
+      {% include "partials/table_empty_state.html" %}
+    {% endif %}
+    {% include "partials/pagination.html" %}
+  </section>
+{% endblock %}

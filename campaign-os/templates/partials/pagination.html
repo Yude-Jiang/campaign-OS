@@ -1,0 +1,24 @@
+{% set page = pagination.current_page | default(1) %}
+{% set total_pages = pagination.total_pages | default(1) %}
+<nav class="pagination" aria-label="Pagination">
+  <div class="pagination__summary">
+    {{ pagination.summary | default("Page " ~ page ~ " of " ~ total_pages) }}
+  </div>
+  <div class="pagination__controls">
+    <a
+      class="button button--secondary {% if page <= 1 %}is-disabled{% endif %}"
+      href="{{ pagination.previous_href | default('#') }}"
+      aria-disabled="{{ 'true' if page <= 1 else 'false' }}"
+    >
+      Previous
+    </a>
+    <span class="pagination__current">{{ page }} / {{ total_pages }}</span>
+    <a
+      class="button button--secondary {% if page >= total_pages %}is-disabled{% endif %}"
+      href="{{ pagination.next_href | default('#') }}"
+      aria-disabled="{{ 'true' if page >= total_pages else 'false' }}"
+    >
+      Next
+    </a>
+  </div>
+</nav>

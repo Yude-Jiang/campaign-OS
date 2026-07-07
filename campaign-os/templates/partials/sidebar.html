@@ -1,0 +1,38 @@
+{% set campaign_root = "/campaigns/" ~ campaign_id if campaign_id else None %}
+<aside class="sidebar" aria-label="Primary navigation">
+  <nav class="sidebar-nav">
+    <a class="sidebar-nav__item {% if active_nav == 'dashboard' %}is-active{% endif %}" href="/">
+      Dashboard
+    </a>
+    <a class="sidebar-nav__item {% if active_nav == 'overview' %}is-active{% endif %}" href="{{ campaign_root or '#' }}">
+      Overview
+    </a>
+    <a class="sidebar-nav__item {% if active_nav == 'pipeline' %}is-active{% endif %}" href="{{ campaign_root ~ '/pipeline' if campaign_root else '#' }}">
+      Pipeline
+    </a>
+    <a class="sidebar-nav__item {% if active_nav == 'artifacts' %}is-active{% endif %}" href="{{ campaign_root ~ '/artifacts' if campaign_root else '#' }}">
+      Artifacts
+    </a>
+    <a class="sidebar-nav__item {% if active_nav == 'decisions' %}is-active{% endif %}" href="{{ campaign_root ~ '/decisions' if campaign_root else '#' }}">
+      Decisions
+    </a>
+    <a class="sidebar-nav__item {% if active_nav == 'evidence' %}is-active{% endif %}" href="{{ campaign_root ~ '/evidence' if campaign_root else '#' }}">
+      Evidence
+    </a>
+    <a class="sidebar-nav__item {% if active_nav == 'timeline' %}is-active{% endif %}" href="{{ campaign_root ~ '/timeline' if campaign_root else '#' }}">
+      Timeline
+    </a>
+    <a class="sidebar-nav__item {% if active_nav == 'distribution' %}is-active{% endif %}" href="{{ campaign_root ~ '/distribution' if campaign_root else '#' }}">
+      Distribution
+    </a>
+    <a class="sidebar-nav__item {% if active_nav == 'publish-log' %}is-active{% endif %}" href="{{ campaign_root ~ '/publish-log' if campaign_root else '#' }}">
+      Publish Log
+    </a>
+    <a class="sidebar-nav__item {% if active_nav == 'recheck' %}is-active{% endif %}" href="{{ campaign_root ~ '/recheck' if campaign_root else '#' }}">
+      Recheck
+    </a>
+    <a class="sidebar-nav__item {% if active_nav == 'versions' %}is-active{% endif %}" href="{{ campaign_root ~ '/versions' if campaign_root else '#' }}">
+      Versions
+    </a>
+  </nav>
+</aside>
